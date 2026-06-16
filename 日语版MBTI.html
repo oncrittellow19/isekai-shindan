@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover, orientation=portrait, shrink-to-fit=yes">
+  <title>あなたの異世界適性診断 | 20の質問で本当の自分を知る</title>
+  
+  <!-- 【伪装层1】OGP社交分享卡片 (Twitter/LINE用) -->
+  <meta property="og:title" content="あなたの異世界適性診断">
+  <meta property="og:description" content="20の質問で、あなたが本当に生きるべき世界がわかる。地方から上京した開発者が作った、無料の自己分析ツール。">
+  <meta property="og:image" content="https://placehold.jp/1200x630.png">
+  <meta property="og:url" content="">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="異世界適性研究所">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@isekai_shindan">
+  <meta name="twitter:title" content="あなたの異世界適性診断">
+  <meta name="twitter:description" content="20の質問で、本当の自分を知る。登録不要・完全無料。">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0b0c14;
+      font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', '游ゴシック', YuGothic, 'メイリオ', Meiryo, sans-serif;
+      color: #e0e0e0;
+      display: flex; justify-content: center; align-items: flex-start;
+      min-height: 100vh; padding: 1rem;
+      background-image: radial-gradient(ellipse at 50% 0%, #1a1c2e 0%, #0b0c14 70%);
+    }
+    .app {
+      width: 100%; max-width: 500px;
+      background: rgba(20, 22, 35, 0.85);
+      backdrop-filter: blur(16px);
+      border-radius: 28px;
+      padding: 2rem 1.5rem 2.2rem;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06);
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 1.7rem; font-weight: 700;
+      text-align: center; margin-bottom: 0.4rem;
+      background: linear-gradient(135deg, #c0b7e8, #9b8fd4);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .subtitle {
+      text-align: center; color: #8a8fb0; font-size: 0.85rem; margin-bottom: 1.8rem;
+    }
+    .progress-wrap {
+      background: #23253a; height: 6px; border-radius: 20px;
+      margin-bottom: 2rem; overflow: hidden;
+    }
+    .progress-bar {
+      width: 0%; height: 100%;
+      background: linear-gradient(90deg, #a78bfa, #c084fc);
+      border-radius: 20px; transition: width 0.2s ease;
+    }
+    .question-card {
+      background: rgba(28, 30, 45, 0.7); border-radius: 22px;
+      padding: 1.7rem 1.4rem; margin-bottom: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .q-num { font-size: 0.8rem; color: #9b8fd4; margin-bottom: 0.7rem; }
+    .q-text { font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.6rem; font-weight: 500; color: #eaeaea; }
+    .options { display: flex; flex-direction: column; gap: 0.8rem; }
+    .option-btn {
+      background: #1f2137; border: 1px solid #323552; color: #d4d4e0;
+      padding: 0.9rem 1.2rem; border-radius: 16px; font-size: 0.95rem;
+      line-height: 1.45; text-align: left; cursor: pointer;
+      transition: all 0.18s ease; display: flex; align-items: flex-start; gap: 0.5rem;
+    }
+    .option-btn:hover { background: #282b46; border-color: #5f5493; }
+    .option-letter { font-weight: 700; color: #a78bfa; font-size: 1rem; min-width: 1.4rem; }
+    
+    .result-page { animation: fadeUp 0.4s ease; }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .type-badge {
+      font-size: 2rem; font-weight: 700; text-align: center;
+      background: linear-gradient(135deg, #e9d5ff, #c4b5fd);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin: 0.7rem 0 0.3rem;
+    }
+    .type-sub { text-align: center; color: #b0b4d0; font-size: 0.9rem; margin-bottom: 1.3rem; }
+    .desc-block {
+      background: #1a1c2e; border-radius: 18px; padding: 1.4rem;
+      margin-bottom: 1.2rem; font-size: 0.92rem; line-height: 1.7;
+      color: #cfd2e8; border: 1px solid #2b2e48;
+    }
+    .label { font-weight: 700; color: #b8abf2; margin-top: 0.8rem; display: block; }
+    .wish { color: #f0c8a0; font-style: italic; margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px dashed #3a3d58; }
+    
+    .share-area { display: flex; gap: 0.6rem; justify-content: center; margin: 1.6rem 0 1rem; flex-wrap: wrap; }
+    .btn {
+      background: #2e3150; border: none; color: #ddd; padding: 0.75rem 1.4rem;
+      border-radius: 40px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+      transition: 0.2s; border: 1px solid #444673;
+    }
+    .btn:hover { background: #3f4370; }
+    .btn-primary { background: #7c6bc0; border-color: #9f8fdf; color: white; }
+    .btn-primary:hover { background: #917fe0; }
+    
+    .hidden { display: none; }
+    
+    /* 【伪装层2】底部个人开发者伪装 */
+    .footer-disguise {
+      text-align: center; padding: 1.5rem 1rem 0.5rem;
+      color: #5a5d7a; font-size: 0.7rem; line-height: 1.8;
+      border-top: 1px solid #252840; margin-top: 2rem;
+    }
+    .footer-disguise a {
+      color: #8b8fb0; text-decoration: none; margin: 0 0.5rem;
+    }
+    .footer-disguise a:hover { text-decoration: underline; }
+    
+    /* 【伪装层3】关于测试的开发者故事 */
+    .about-dev {
+      background: #111320; border-radius: 16px; padding: 1.2rem;
+      margin-top: 1.5rem; font-size: 0.8rem; color: #9b9fc5;
+      border: 1px solid #252840; line-height: 1.6;
+    }
+    .about-dev strong { color: #c4b5fd; }
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <!-- 测试界面 -->
+  <div id="testSection">
+    <h1>異世界適性診断</h1>
+    <div class="subtitle">20の質問で、あなたの「生きづらさ」の正体がわかる</div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+    <div class="question-card" id="questionCard">
+      <div class="q-num" id="qNum">第1/20問</div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsContainer"></div>
+    </div>
+    
+    <!-- 【伪装层3】开发者个人故事（测试开始前或结束后显示） -->
+    <div class="about-dev" id="aboutDevStory">
+      <strong>【この診断について】</strong><br>
+      地方から上京した開発者が、職場で「空気を読め」と言われ続ける中で「性格のタイプが違うだけでは？」と思い、心理学をもとに20問を作成。友人100人に試したところ、好評だったため公開しました。あなたの生きづらさが、少しでも軽くなりますように。
+    </div>
+
+    <!-- 【伪装层2】页脚 -->
+    <div class="footer-disguise">
+      © 2024 異世界適性研究所（個人開発）<br>
+      <a href="#" onclick="alert('【プライバシーポリシー】\n当サイトでは、診断結果を含む個人情報を一切収集・保存しません。すべてブラウザ内で処理されます。')">プライバシーポリシー</a> | 
+      <a href="#" onclick="alert('【お問い合わせ】\nご意見・不具合報告はTwitter @isekai_shindan までお願いします。')">お問い合わせ</a>
+    </div>
+  </div>
+
+  <!-- 结果界面 -->
+  <div id="resultSection" class="result-page hidden">
+    <h1 style="font-size:1.4rem;">あなたの異世界適性</h1>
+    <div class="type-badge" id="typeName"></div>
+    <div class="type-sub" id="typeSub"></div>
+    <div class="desc-block" id="descBlock"></div>
+    <div class="share-area">
+      <button class="btn btn-primary" id="shareTwitter">𝕏 でシェア</button>
+      <button class="btn" id="shareLine">LINE</button>
+      <button class="btn" id="copyLink">リンクコピー</button>
+    </div>
+    <span style="display:block;text-align:center;margin-top:1rem;color:#8b8fb0;font-size:0.8rem;cursor:pointer;" id="restartBtn">もう一度診断する →</span>
+    
+    <!-- 结果页也显示页脚 -->
+    <div class="footer-disguise" style="margin-top:2rem;">
+      © 2024 異世界適性研究所（個人開発）<br>
+      <a href="#" onclick="alert('【プライバシーポリシー】\n当サイトでは、診断結果を含む個人情報を一切収集・保存しません。すべてブラウザ内で処理されます。')">プライバシーポリシー</a> | 
+      <a href="#" onclick="alert('【お問い合わせ】\nご意見・不具合報告はTwitter @isekai_shindan までお願いします。')">お問い合わせ</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const questions = [
+      { id:1, dim:"IE", text:"週末の夜、あなたは疲れ果てている。コンビニ前で「今夜暇？」とLINEが。", A:"疲れを飲み込んで「行く！」と返信する——三回断ったらもう誘われないから。", B:"見なかったことにして、スマホを裏返しに置く。静寂の中で息を吐く。", dirA:"E", dirB:"I" },
+      { id:2, dim:"IE", text:"SNSに投稿して1時間、いいねは2つだけ。あなたは？", A:"投稿を消す。自分の気持ちは見せる価値がないのかもしれないと思い始める。", B:"そのまま残す。誰も反応しなくても、記録したことに意味がある。", dirA:"E", dirB:"I" },
+      { id:3, dim:"IE", text:"飲み会の二次会、空気は「残るのが当然」。でも帰りたい。", A:"笑顔で「もちろん！」——断るより耐える方が楽だから。", B:"「明日朝イチで…すみません！」と謝罪で自分の夜を買い戻す。", dirA:"E", dirB:"I" },
+      { id:4, dim:"IE", text:"一週間が終わり、本当に回復するのはどんな時？", A:"誰かが「わかる！」と言ってくれた瞬間。理解される実感だけが充電。", B:"誰もいない時。視線も期待も読むべき空気もない時間。", dirA:"E", dirB:"I" },
+      { id:5, dim:"IE", text:"深夜、名前のない落ち込みに包まれる。あなたは？", A:"LINEグループに「なんか辛い」と送る。返信が世界との繋がりを確認させる。", B:"自分だけのアカウントに書く。説明するのが疲れるから何も言わない。", dirA:"E", dirB:"I" },
+      { id:6, dim:"NS", text:"通勤中、周りはスーツと無表情。あなたの頭の中は？", A:"この人たちを異世界転生前のNPCとして想像している。雲の形が予兆に見える。", B:"三人目の革靴の減り方や、あの店の新しいメニュー価格をチェックしている。", dirA:"N", dirB:"S" },
+      { id:7, dim:"NS", text:"あなたの部屋／デスクは？", A:"独自の生態系。積み重なる本は地層、付箋は思考の化石。すべてがインスピレーションの現場。", B:"物には場所があり、場所には物がある。外部の秩序が内面の波を鎮める。", dirA:"N", dirB:"S" },
+      { id:8, dim:"NS", text:"会議で新企画のアイデアを求められた。まず浮かぶのは？", A:"1年後にそれが変えるビジョンや可能性。具体策は後からでいい。", B:"現在のリソース、時間制限、類似事例の成否データ。抽象論だけでは動けない。", dirA:"N", dirB:"S" },
+      { id:9, dim:"NS", text:"大きな選択、データも完璧な答えもない。最後に信じるのは？", A:"腹の底にある違和感／確信。言葉にできないけど確かな直感。", B:"自分の目で見た事実と経験。直感は願望の包装紙だったことが何度もある。", dirA:"N", dirB:"S" },
+      { id:10, dim:"NS", text:"人生を何かに例えるなら？", A:"長編小説。重要なのは各章ではなく、全体を貫く伏線と、断片が結ぶ図柄。", B:"帳簿。毎日の収支をきちんと計算。伏線はなく、今ある残高がすべて。", dirA:"N", dirB:"S" },
+      { id:11, dim:"TF", text:"友人が深夜に泣きながら電話をかけてきた。別れたと言う。あなたは？", A:"少し落ち着いたら「あのさ…」と分析を始める。次に活かすための実用的な助けを。", B:"何も分析しない。「つらいよな」「苦しいよな」と、ただ苦しみを受け止める。", dirA:"T", dirB:"F" },
+      { id:12, dim:"TF", text:"チームで誰かがミスをした。会議室の空気は「触れないでおこう」。", A:"中立的な口調で指摘する。問題は沈黙で消えない。", B:"会議後に個別で伝える。皆の前で顔をつぶすと、正しい言葉も届かない。", dirA:"T", dirB:"F" },
+      { id:13, dim:"TF", text:"「公平」とはどちらに近い？", A:"同じルールが全員に適用されること。個人の事情を考慮すると不公平が生まれる。", B:"それぞれのスタート地点と耐久力を考慮すること。溺れる人と岸の人を同じ基準で測れない。", dirA:"T", dirB:"F" },
+      { id:14, dim:"TF", text:"「冷静だね」「理性的だね」と言われた時の気持ちは？", A:"本当に認められたと感じる。感情に流されないのは誇るべき能力だ。", B:"少し不安になる。見えないところで冷たくなってしまったのではないかと思う。", dirA:"T", dirB:"F" },
+      { id:15, dim:"TF", text:"転職や引っ越し、大きな決断を最終的に後押ししたのは？", A:"損得リストと論理的演繹。要素を書き出したら答えはすでにそこにあった。", B:"ある瞬間の「あ、もういいや」、あるいは「これしかない」。計算ではない心の声。", dirA:"T", dirB:"F" },
+      { id:16, dim:"JP", text:"大型連休の旅行プランは？", A:"2週間前には宿・交通・A案B案まで決まっている。迷子は休暇の冒涜。", B:"往路の切符と最初の宿だけ。計画で埋め尽くされた旅は、場所を変えた任務だ。", dirA:"J", dirB:"P" },
+      { id:17, dim:"JP", text:"締切まで1週間。あなたの進捗は？", A:"大半が終わり細部を磨いている。先延ばしの不安が自分を消耗させるから。", B:"ファイルは空白だが脳内ではずっと動いている。最後の48時間で溢れ出る。", dirA:"J", dirB:"P" },
+      { id:18, dim:"JP", text:"スマホの通知欄は？", A:"常にクリア。赤い点が未処理の催促に見える。", B:"999+。重要な連絡はまた来るし、不要な通知を見る方が無駄。", dirA:"J", dirB:"P" },
+      { id:19, dim:"JP", text:"ルールを見たときの第一反応は？", A:"従う。ルールは社会的合意の結晶で、守ることが尊重になる。", B:"場合による。状況が変わればルールも変わるべき。盲従のコストは高い。", dirA:"J", dirB:"P" },
+      { id:20, dim:"JP", text:"数ヶ月苦しんだプロジェクトがついに終わった。", A:"巨大な解放感。「終わった！」やっと罪悪感なく休める。", B:"空虚感。「で、次は？」と、もう次の山を探し始めている。終わりは不安だ。", dirA:"J", dirB:"P" }
+    ];
+
+    const results = {
+      "INTJ": { name:"孤独な設計者", sub:"INTJ – 地蔵系×異世界系×絶対零度系×秩序の盾", desc:"この社会はあなたに協調性を求めてきた。空気を読み、波風を立てず、結論を曖昧にする——それを学んだ上で、心の底では納得していない。\n\n<span class='label'>生存戦略</span>理解されなくても機能する精神を築くこと。\n<span class='label'>代償</span>誰にも弱みを見せられない。\n<span class='wish'>本当の願い：「言わなくてもわかってほしい」</span>", enemy:"ESTJ「秩序の体現者」", ally:"INTP、INFP" },
+      "INFJ": { name:"深淵の共鳴体", sub:"INFJ – 地蔵系×異世界系×共感波動系×秩序の盾", desc:"誰も口にしていない気配が、あなたには聞こえていた。会議室の沈黙の怯え、笑顔の裏の諦め。あなたのセンサーは常に開いている。\n\n<span class='label'>生存戦略</span>先回りして他人を癒すこと。\n<span class='label'>代償</span>誰もあなたを癒せない。\n<span class='wish'>本当の願い：「一度でいいから、何も言わなくても私の痛みに気づいてほしい」</span>", enemy:"ESTP「瞬間の狩人」", ally:"INFP、ENFJ" },
+      "ISTJ": { name:"沈黙の基盤", sub:"ISTJ – 地蔵系×足元系×絶対零度系×秩序の盾", desc:"新幹線が時間通り動くのも、コンビニに商品が揃うのも、誰かが「やるべきことを、文句を言わずにやっている」から。その大半があなた。\n\n<span class='label'>生存戦略</span>期待せず、淡々とやり抜くこと。\n<span class='label'>代償</span>誰も心配しない。「大丈夫な人」として処理される。\n<span class='wish'>本当の願い：「終わったね、お疲れさま」を自分だけに。</span>", enemy:"ENFP「光の拡散者」", ally:"ISFJ、ESTJ" },
+      "ISFJ": { name:"静かなる支柱", sub:"ISFJ – 地蔵系×足元系×共感波動系×秩序の盾", desc:"あなたは覚えている。誰かの誕生日、前回の会話で相手が落ち込んでいた理由。記憶は他人の人生の細部でできている。\n\n<span class='label'>生存戦略</span>尽くすことで居場所を確保する。\n<span class='label'>代償</span>「ありがとう」が「当然」にすり替わる。\n<span class='wish'>本当の願い：「あなたは、誰が支えてるの？」と尋ねられること。</span>", enemy:"ENTP「終わらぬ問いの持ち主」", ally:"ISTJ、ESFJ" },
+      "ENTP": { name:"終わらぬ問いの持ち主", sub:"ENTP – 太陽系×異世界系×絶対零度系×混沌の風", desc:"小さい頃から「なぜ？」が止まらなかった。今も会議の重たい空気で「そもそもその前提は？」と言ってしまう。\n\n<span class='label'>生存戦略</span>すべてを相対化し、自分さえも疑う。\n<span class='label'>代償</span>「本気で何を考えているかわからない」と言われる。\n<span class='wish'>本当の願い：「つまらない」と思わない人生と、ついてきてくれる誰か。</span>", enemy:"ISFJ「静かなる支柱」", ally:"INTP、ENTJ" },
+      "ENFP": { name:"光の拡散者", sub:"ENFP – 太陽系×異世界系×共感波動系×混沌の風", desc:"初対面のグループでも気づけば中心にいる。沈んだ顔を見ると放っておけず声をかける。あなたの存在が部屋の明るさを一段上げる。\n\n<span class='label'>生存戦略</span>楽しさという通貨で繋がりを買い続ける。\n<span class='label'>代償</span>「楽しそう」が固定され、苦しむ権利が剥奪される。\n<span class='wish'>本当の願い：「辛いね」を、言い訳なしに言えること。</span>", enemy:"ISTJ「沈黙の基盤」", ally:"INFJ、ESFP" },
+      "ENTJ": { name:"意志の執行者", sub:"ENTJ – 太陽系×異世界系×絶対零度系×秩序の盾", desc:"会議で誰もが顔色を伺う中、あなたはすでに結論を出し「では、こうしよう」と言う。空気が動き、感謝と反発が同時に生まれる。\n\n<span class='label'>生存戦略</span>弱さを見せず進み続ける。\n<span class='label'>代償</span>誰も心配しない「大丈夫な人」の最上級。\n<span class='wish'>本当の願い：「すごいね」ではなく「大変だったね」。</span>", enemy:"ISFP「沈黙の芸術家」", ally:"INTJ、ENTP" },
+      "ENFJ": { name:"灯火の先導者", sub:"ENFJ – 太陽系×異世界系×共感波動系×秩序の盾", desc:"他人の中に眠る可能性が見える。まだ本人も気づいていない輝きを言葉にして伝えずにいられない。\n\n<span class='label'>生存戦略</span>期待に応え続けること。期待されなくなるのが怖いから。\n<span class='label'>代償</span>「あなたは大丈夫」という期待が「助けて」を封じる。\n<span class='wish'>本当の願い：誰かの人生の休憩所になりたい。</span>", enemy:"ISTP「静寂の技術者」", ally:"INFJ、ESFJ" },
+      "INTP": { name:"真理の迷宮居住者", sub:"INTP – 地蔵系×異世界系×絶対零度系×混沌の風", desc:"学校で「なぜ？」と聞きすぎて先生を困らせた。職場で「そのルールの根拠は？」と空気を濁らせる。\n\n<span class='label'>生存戦略</span>頭の中に無限の図書館を作り、そこにこもる。\n<span class='label'>代償</span>壮大な理論があるのに、伝える言葉がいつも一歩遅れる。\n<span class='wish'>本当の願い：「わかるよ」ではなく、本当にわかる誰かに出会うこと。</span>", enemy:"ESFJ「調和の守り手」", ally:"INTJ、ENTP" },
+      "INFP": { name:"深淵の息吹", sub:"INFP – 地蔵系×異世界系×共感波動系×混沌の風", desc:"子どもの頃、気づいてしまった。この世界はあなたには少し解像度が高く見えている。夕暮れの色が鮮やかで、誰かの声のトーンが大きく聞こえる。\n\n<span class='label'>生存戦略</span>本当の自分を隠し、安全な場所だけで表現する。\n<span class='label'>代償</span>「わかってもらえない」孤独が堆積していく。\n<span class='wish'>本当の願い：「そのままでいい」を自分に言えるようになること。</span>", enemy:"ESTJ「秩序の体現者」", ally:"INFJ、ISFP" },
+      "ISTP": { name:"静寂の技術者", sub:"ISTP – 地蔵系×足元系×絶対零度系×混沌の風", desc:"説明書を読まなくても手を動かせばわかる。不具合の原因を音と振動で特定できる。会議で誰かが説明している間、すでに解決策を組み立て終えている。\n\n<span class='label'>生存戦略</span>干渉されない距離を確保する。\n<span class='label'>代償</span>深く繋がる方法を練習しないまま大人になった。\n<span class='wish'>本当の願い：説明しなくても、仕事の価値を理解する誰かがいること。</span>", enemy:"ENFJ「灯火の先導者」", ally:"INTJ、ISTP" },
+      "ISFP": { name:"沈黙の芸術家", sub:"ISFP – 地蔵系×足元系×共感波動系×混沌の風", desc:"あなたの中には誰にも見せていない世界がある。言葉にする前の感情、音になる前の音楽。説明しようとすると色を失う繊細な何か。\n\n<span class='label'>生存戦略</span>内面を聖域にし、そっと門を閉ざす。\n<span class='label'>代償</span>「何を考えているかわからない」と言われ続ける。\n<span class='wish'>本当の願い：ただ一人にだけ、ノックなしで入っていいと伝えること。</span>", enemy:"ENTJ「意志の執行者」", ally:"INFP、INFJ" },
+      "ESTJ": { name:"秩序の体現者", sub:"ESTJ – 太陽系×足元系×絶対零度系×秩序の盾", desc:"幼い頃から「ちゃんとする」ことを求められ、今あなたがちゃんとしている。約束を守り、時間を守り、言ったことはやる。\n\n<span class='label'>生存戦略</span>正しくあること。正しければ批判されないと思ってきた。\n<span class='label'>代償</span>「正しい」と「優しい」が衝突した時、正しさを選び孤独になる。\n<span class='wish'>本当の願い：「いつもちゃんとしてくれてありがとう」の一行。</span>", enemy:"INFP「深淵の息吹」", ally:"ISTJ、ESFJ" },
+      "ESFJ": { name:"調和の守り手", sub:"ESFJ – 太陽系×足元系×共感波動系×秩序の盾", desc:"誰かのグラスが空いていることに誰より早く気づく。声のトーンが沈んでいることに先に気づく。気配りは呼吸。\n\n<span class='label'>生存戦略</span>世話を焼くことで居場所を維持する。\n<span class='label'>代償</span>優しさがインフラ化し、消耗が見えなくなる。\n<span class='wish'>本当の願い：「いつも、誰があなたの面倒を見てるの？」</span>", enemy:"INTP「真理の迷宮居住者」", ally:"ISFJ、ENFJ" },
+      "ESTP": { name:"瞬間の狩人", sub:"ESTP – 太陽系×足元系×絶対零度系×混沌の風", desc:"考えるより先に動く。リスクを分析するより飛び込んでから考える。会議で「課題は…」と言い出す時、あなたの脳は「で、いつやるの」と結論済み。\n\n<span class='label'>生存戦略</span>瞬時に判断し、瞬時に動く。\n<span class='label'>代償</span>素早さは「浅はかさ」と、率直さは「無神経さ」と隣り合わせ。\n<span class='wish'>本当の願い：「あなたがいたから、何かが動いた」と言われること。</span>", enemy:"INFJ「深淵の共鳴体」", ally:"ISTP、ESFP" },
+      "ESFP": { name:"生命の輝き", sub:"ESFP – 太陽系×足元系×共感波動系×混沌の風", desc:"あなたが部屋に入ると空気が変わる。特別なことをするわけではない。そこにいるだけで何かが明るくなる。\n\n<span class='label'>生存戦略</span>明るくいること。暗さを見せると皆が離れると思ってきた。\n<span class='label'>代償</span>「悩みがなさそう」があなたの悩みを永遠に封印する。\n<span class='wish'>本当の願い：太陽が沈む時間を、誰かが一緒に過ごしてくれること。</span>", enemy:"INTJ「孤独な設計者」", ally:"ENFP、ISFP" }
+    };
+
+    let currentQ = 0;
+    let answers = { IE:0, NS:0, TF:0, JP:0 };
+    const totalQ = questions.length;
+
+    const testSection = document.getElementById('testSection');
+    const resultSection = document.getElementById('resultSection');
+    const progressBar = document.getElementById('progressBar');
+    const qNum = document.getElementById('qNum');
+    const qText = document.getElementById('qText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const typeName = document.getElementById('typeName');
+    const typeSub = document.getElementById('typeSub');
+    const descBlock = document.getElementById('descBlock');
+    const restartBtn = document.getElementById('restartBtn');
+    const shareTwitter = document.getElementById('shareTwitter');
+    const shareLine = document.getElementById('shareLine');
+    const copyLink = document.getElementById('copyLink');
+
+    function renderQuestion(index) {
+      if (index >= totalQ) { showResult(); return; }
+      const q = questions[index];
+      qNum.textContent = `第${index+1}/${totalQ}問`;
+      qText.textContent = q.text;
+      optionsContainer.innerHTML = `
+        <button class="option-btn" data-choice="A"><span class="option-letter">A</span>${q.A}</button>
+        <button class="option-btn" data-choice="B"><span class="option-letter">B</span>${q.B}</button>
+      `;
+      progressBar.style.width = `${(index/totalQ)*100}%`;
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          handleAnswer(index, this.dataset.choice);
+        });
+      });
+    }
+
+    function handleAnswer(index, choice) {
+      const q = questions[index];
+      const selectedDir = choice === 'A' ? q.dirA : q.dirB;
+      const val = (['E','N','T','J'].includes(selectedDir)) ? 1 : -1;
+      answers[q.dim] += val;
+      currentQ++;
+      (currentQ < totalQ) ? renderQuestion(currentQ) : showResult();
+    }
+
+    function calculateType() {
+      return (answers.IE>0?'E':'I') + (answers.NS>0?'N':'S') + (answers.TF>0?'T':'F') + (answers.JP>0?'J':'P');
+    }
+
+    function showResult() {
+      const type = calculateType();
+      const data = results[type];
+      if (!data) return;
+      
+      testSection.classList.add('hidden');
+      resultSection.classList.remove('hidden');
+      
+      typeName.textContent = data.name;
+      typeSub.textContent = data.sub;
+      descBlock.innerHTML = data.desc + 
+        `<br><br><span style="color:#9b8fd4;font-size:0.85rem;">⚔️ 決定的にわかり合えない者：</span>${data.enemy}` +
+        `<br><span style="color:#c4b5fd;font-size:0.85rem;">🔮 無言で共鳴する者：</span>${data.ally}`;
+      
+      const shareText = `私は「${data.name}」でした。あなたの異世界適性は？→ `;
+      const shareUrl = window.location.href.split('?')[0];
+      
+      shareTwitter.onclick = () => window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`);
+      shareLine.onclick = () => window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`);
+      copyLink.onclick = () => navigator.clipboard.writeText(`${shareText} ${shareUrl}`).then(() => alert('リンクをコピーしました！'));
+      
+      progressBar.style.width = '100%';
+    }
+
+    restartBtn.addEventListener('click', () => {
+      currentQ = 0; answers = { IE:0, NS:0, TF:0, JP:0 };
+      resultSection.classList.add('hidden'); testSection.classList.remove('hidden');
+      renderQuestion(0);
+    });
+
+    renderQuestion(0);
+  })();
+</script>
+</body>
+</html>
